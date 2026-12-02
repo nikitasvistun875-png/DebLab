@@ -37,13 +37,19 @@ markdown
 
 Для проверки сетевого подключения и получения IP-адреса выполнена команда `ip a`. Сетевой интерфейс `enp1s0` находится в состоянии `UP` и получил динамический IPv4-адрес `10.0.2.15/24` (режим NAT).
 
-![Проверка сетевых интерфейсов](image_2_ip_a.png)
-
 Доступность сетевого интерфейса проверена с помощью утилиты `ping` (отправлено 4 пакета, 0% потерь).
 
-![Проверка соединения командой ping](image_3_ping.png)
+
+<img width="583" height="188" alt="3" src="https://github.com/user-attachments/assets/84b1ede7-e8d2-4d99-b161-bb24b4af3685" />
+
+
 
 Далее выполнено обновление списков пакетов и установленного программного обеспечения в системе с помощью менеджера пакетов `apt-get`:
+
+
+<img width="868" height="216" alt="4" src="https://github.com/user-attachments/assets/72c7b257-31c9-48d8-818b-2bdd17f92041" />
+
+
 
 ```bash
 sudo apt-get update && sudo apt-get upgrade
@@ -51,13 +57,16 @@ sudo apt-get update && sudo apt-get upgrade
 
 Все доступные пакеты обновлены до актуальных версий.
 
-![Обновление пакетов системы](image_4_apt_upgrade.png)
-
 ---
 
 ## 3. Установка и настройка SSH-сервера
 
 ### 3.1. Установка и запуск службы OpenSSH
+
+
+<img width="710" height="132" alt="5" src="https://github.com/user-attachments/assets/54eed34b-6e5d-4986-bfdf-02a448c41c9f" />
+
+
 
 Для обеспечения удаленного доступа установлен пакет `openssh-server` (версия `1:10.0p1-7+deb13u4`):
 
@@ -66,11 +75,11 @@ sudo apt update
 sudo apt install -y openssh-server
 ```
 
-![Установка openssh-server](image_5_install_ssh.png)
+<img width="854" height="415" alt="6" src="https://github.com/user-attachments/assets/f817606c-caa8-4ef7-9b91-b239a0c5eeb3" />
+
+
 
 Служба `ssh.service` добавлена в автозагрузку и запущена командой `sudo systemctl enable --now ssh`. Проверка статуса (`sudo systemctl status ssh`) подтверждает, что сервер активен (`active (running)`) и прослушивает стандартный 22-й порт.
-
-![Проверка статуса службы SSH](image_6_ssh_status.png)
 
 ### 3.2. Подключение по SSH с аутентификацией по паролю
 
@@ -80,9 +89,15 @@ sudo apt install -y openssh-server
 ssh tip@10.0.2.15
 ```
 
-![Повторная проверка IP-адреса](image_7_ip_check.png)
 
-![Успешный вход по SSH с паролем](image_8_ssh_password_login.png)
+<img width="931" height="291" alt="7" src="https://github.com/user-attachments/assets/0bb4f268-9408-4a16-9bfd-17838442ccfa" />
+
+
+
+<img width="922" height="199" alt="9" src="https://github.com/user-attachments/assets/3e3140b5-1e7d-46fc-b890-c446ec45024e" />
+
+
+
 
 ### 3.3. Настройка и проверка аутентификации по SSH-ключу
 
@@ -92,9 +107,14 @@ ssh tip@10.0.2.15
 ssh-keygen -t ed25519
 ```
 
+
+<img width="698" height="379" alt="10" src="https://github.com/user-attachments/assets/0abc82fb-9283-40b1-8514-46445a5c9df3" />
+
+
+
+
 Закрытый ключ сохранен в `/home/tip/.ssh/id_ed25519`, открытый — в `/home/tip/.ssh/id_ed25519.pub`.
 
-![Генерация SSH-ключа Ed25519](image_9_ssh_keygen.png)
 
 С помощью утилиты `ssh-copy-id` открытый ключ скопирован в файл авторизованных ключей на сервере:
 
@@ -102,15 +122,24 @@ ssh-keygen -t ed25519
 ssh-copy-id tip@127.0.0.1
 ```
 
-![Копирование открытого ключа на сервер](image_10_ssh_copy_id.png)
+
+<img width="979" height="221" alt="11" src="https://github.com/user-attachments/assets/9857b1f5-626b-4943-a163-4ddbe1e09651" />
+
+
 
 После добавления ключа выполнено повторное подключение по SSH. Аутентификация прошла автоматически без запроса пароля.
 
-![Успешный вход по SSH-ключу без пароля](image_11_ssh_key_login.png)
+
+<img width="917" height="181" alt="12" src="https://github.com/user-attachments/assets/bf38b1f5-f919-4f95-bf55-3f1f55f4591d" />
+
+
 
 В завершение проверено содержимое каталога `~/.ssh/` и права доступа к файлам с помощью команды `ls -l ~/.ssh/`. Файлы `id_ed25519` и `authorized_keys` имеют корректные права доступа (`-rw-------`), разрешающие чтение и запись только владельцу.
 
-![Проверка прав доступа в директории .ssh](image_12_ssh_permissions.png)
+
+<img width="514" height="128" alt="13" src="https://github.com/user-attachments/assets/14112c96-47d6-4f6d-b0bb-76281678eed8" />
+
+
 
 ## Вывод
 
