@@ -1,3 +1,4 @@
+<img width="629" height="367" alt="1" src="https://github.com/user-attachments/assets/28fe9c42-e265-4215-8b70-274f2c210ec6" />
 # Лабораторная работа №1
 
 markdown
