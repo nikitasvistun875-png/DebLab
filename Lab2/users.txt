@@ -1,0 +1,7 @@
+admin:developers
+user1:testers
+user2:testers
+# в формате: имя_пользователя:группа1,группа2
+# строки, начинающиеся с #, и пустые строки игнорируются
+dev1:developers
+tester1:testers
